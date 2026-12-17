@@ -1,0 +1,79 @@
+/* ------------------------------------------------------------------ */
+/* Centralized design tokens — the single source of truth for the     */
+/* color palette and typography. Tailwind (tailwind.config.js) only   */
+/* references these variables; the design-review switcher             */
+/* (src/theme/theme.js) rewrites them on <html> at runtime.          */
+/* ------------------------------------------------------------------ */
+:root {
+  /* Typography */
+  --font-display: 'Barlow';
+  --font-body: 'IBM Plex Sans';
+
+  /* Palette — "Burnt Orange" (default, 1:1 with mock 5) */
+  --color-primary: #17283b;
+  --color-primary-rgb: 23 40 59;
+  --color-secondary: #253142;
+  --color-secondary-rgb: 37 49 66;
+  --color-accent: #c65319;
+  --color-accent-rgb: 198 83 25;
+  --color-accent-hover: #a84312;
+  --color-accent-hover-rgb: 168 67 18;
+  --color-accent-text: #ffffff;
+  --color-accent-text-rgb: 255 255 255;
+  --color-bg: #ffffff;
+  --color-bg-rgb: 255 255 255;
+  --color-surface: #e8edf1;
+  --color-surface-rgb: 232 237 241;
+}
+
+body {
+  font-family: var(--font-body), sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-secondary);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+}
+
+/* Accessible contrast on accent surfaces (e.g., dark ink on #E5A323 Amber) */
+.bg-burnt {
+  color: var(--color-accent-text) !important;
+}
+
+/* Visible keyboard focus across all interactive controls */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle scrollbars for dense SKU matrices */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-secondary);
+}
